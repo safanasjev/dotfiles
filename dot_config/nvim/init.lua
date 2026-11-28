@@ -9,7 +9,7 @@ vim.g.maplocalleader = ' '
 
 -- [[ Native Plugins ]] --
 
--- Enalble undo tree with native plugin manager
+-- Enable undo tree with native plugin manager
 vim.cmd 'packadd nvim.undotree'
 
 -------------------------------------------------------------------------------
@@ -168,7 +168,7 @@ vim.keymap.set('n', 'g*', 'g*zz', { silent = true })
 -- Clear highlights on search when pressing <Esc> in normal mode
 vim.keymap.set('n', '<Esc>', '<CMD>nohlsearch<CR>')
 
--- Diagnostics keympas
+-- Diagnostics keymaps
 local diagnostic_goto = function(next, severity)
   return function()
     vim.diagnostic.jump {

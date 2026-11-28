@@ -76,7 +76,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 #####################
 
 
-$PKG_MAN fish zoxide nmap hyperfine unzip tmux neovim ripgrep fd bat eza fzf fastfetch btop tealdeer starship mosh rsync just $SHELLCHECK $SYNCTHING $TREE_SITTER $NODEJS $UV $NPM
+$PKG_MAN fish zoxide nmap hyperfine unzip tmux neovim ripgrep fd bat eza fzf fastfetch btop tealdeer starship mosh rsync just flac ffmpeg pngquant $SHELLCHECK $SYNCTHING $TREE_SITTER $NODEJS $UV $NPM 
 
 # tmux plugin manager (skip if already cloned)
 [ -d ~/.config/tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
@@ -101,4 +101,4 @@ sudo zypper clean --all
 
 {{- end }}
 
-echo "Chezmoi insatllation script finished."
+echo "Chezmoi installation script finished."

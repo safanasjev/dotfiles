@@ -118,8 +118,6 @@ return {
       },
     }
 
-    local inlay_hints = { enabled = true }
-
     local ensure_installed = vim.tbl_keys(servers)
     vim.list_extend(ensure_installed, {
       -- Formatters and linters --
