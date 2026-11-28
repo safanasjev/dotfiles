@@ -29,7 +29,7 @@ return {
     -- Add the variable under the cursor (or the visual selection) to Watches
     { '<leader>da', function() require('dap-view').add_expr() end,                                       mode = { 'n', 'v' },                     desc = 'Debug: Add Watch' },
     -- Toggle to see last session result. Without this, you can't see session output in case of unhandled exception.
-    { '<F7>',       function() require('dap-view').toggle() end,                                         desc = 'Debug: See last session result.' },
+    { '<F3>',       function() require('dap-view').toggle() end,                                         desc = 'Debug: See last session result.' },
   },
   config = function()
     require('mason-nvim-dap').setup {
