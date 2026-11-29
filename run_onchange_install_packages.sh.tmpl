@@ -1,7 +1,12 @@
 #!/bin/bash
 set -euo pipefail
 
+
+#################
 ### Variables ###
+#################
+
+
 NODEJS="nodejs"
 NPM="npm"
 UV="uv"
@@ -9,6 +14,7 @@ TREE_SITTER="tree-sitter-cli"
 SYNCTHING="syncthing"
 SHELLCHECK="shellcheck"
 STYLUA="stylua"
+OPENCODE="anomalyco/tap/opencode-v2"
 
 
 #############
@@ -25,7 +31,8 @@ PKG_MAN="brew install"
 NODEJS="node"
 NPM=""  # npm ships with the Homebrew node formula
 SYNCTHING=""
-$PKG_MAN --cask Sanyam-G/switch/switch finetune alacritty lulu firefox betterdisplay easydict font-jetbrains-mono-nerd-font hyperkey iina keka localsend obsidian raycast visual-studio-code pearcleaner tailscale-app docker-desktop syncthing-app
+$PKG_MAN --cask Sanyam-G/switch/switch finetune alacritty lulu firefox betterdisplay easydict \
+    font-jetbrains-mono-nerd-font hyperkey iina keka localsend obsidian raycast visual-studio-code pearcleaner tailscale-app docker-desktop syncthing-app
 
 # Remove the quarantine flag from Alacritty so macOS lets it open (ignore error if flag is absent)
 xattr -d com.apple.quarantine /Applications/Alacritty.app 2>/dev/null || true
@@ -42,6 +49,7 @@ TREE_SITTER="tree-sitter"
 SHELLCHECK="ShellCheck"
 STYLUA="StyLua"
 UV=""
+OPENCODE="opencode"
 
 sudo zypper refresh
 sudo zypper -n dup
@@ -50,11 +58,12 @@ $PKG_MAN gawk git less
 
 # vscode
 sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc &&
-echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/zypp/repos.d/vscode.repo > /dev/null
+echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\
+\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/zypp/repos.d/vscode.repo > /dev/null
 
 # refresh needed so the new vscode repo is visible
 sudo zypper refresh
-$PKG_MAN alacritty trash-cli glib2-tools flatpak keyd ksshaskpass6 code gnome-disk-utility patterns-devel-base-devel_basis systemd-resolved
+$PKG_MAN alacritty trash-cli glib2-tools flatpak keyd code patterns-devel-base-devel_basis systemd-resolved
 sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
 # tailscale
@@ -81,7 +90,8 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # Variables below intentionally expand into multiple package names/arguments.
 # shellcheck disable=SC2086
-$PKG_MAN fish zoxide nmap hyperfine unzip tmux neovim ripgrep fd bat eza fzf fastfetch btop tealdeer starship mosh rsync just flac ffmpeg pngquant $SHELLCHECK $STYLUA $SYNCTHING $TREE_SITTER $NODEJS $UV $NPM
+$PKG_MAN fish zoxide nmap hyperfine unzip tmux neovim ripgrep fd bat eza fzf fastfetch btop tealdeer starship mosh rsync just flac ffmpeg pngquant $SHELLCHECK $STYLUA \
+    $SYNCTHING $TREE_SITTER $NODEJS $UV $NPM $OPENCODE
 
 # tmux plugin manager (skip if already cloned)
 [ -d ~/.config/tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
