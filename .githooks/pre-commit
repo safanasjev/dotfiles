@@ -1,0 +1,40 @@
+#!/bin/bash
+set -uo pipefail
+fail=0
+
+note() { printf '\n== %s ==\n' "$1"; }
+
+note "whitespace"
+git diff --cached --check || fail=1
+
+note "chezmoi state (informational)"
+chezmoi verify || echo "target state differs from source; run chezmoi apply when ready"
+
+note "rendered script syntax"
+chezmoi execute-template < run_onchange_install_packages.sh.tmpl | bash -n || fail=1
+chezmoi execute-template < dot_config/private_fish/config.fish.tmpl | fish -n /dev/stdin || fail=1
+
+note "fish functions"
+for f in dot_config/private_fish/functions/*.fish; do
+  fish -n "$f" || fail=1
+done
+
+note "lua syntax"
+for f in dot_config/nvim/init.lua dot_config/nvim/lua/plugins/*.lua; do
+  luac -p "$f" || fail=1
+done
+
+if command -v shellcheck >/dev/null 2>&1; then
+  note "shellcheck"
+  chezmoi execute-template < run_onchange_install_packages.sh.tmpl | shellcheck - || fail=1
+else
+  echo "skip shellcheck (not on PATH)"
+fi
+if command -v stylua >/dev/null 2>&1; then
+  note "stylua"
+  stylua --check dot_config/nvim || fail=1
+else
+  echo "skip stylua (not installed)"
+fi
+
+exit "$fail"

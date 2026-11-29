@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 ### Variables ###
 NODEJS="nodejs"
@@ -7,6 +8,7 @@ UV="uv"
 TREE_SITTER="tree-sitter-cli"
 SYNCTHING="syncthing"
 SHELLCHECK="shellcheck"
+STYLUA="stylua"
 
 
 #############
@@ -38,6 +40,7 @@ xattr -d com.apple.quarantine /Applications/Alacritty.app 2>/dev/null || true
 PKG_MAN="sudo zypper install -y"
 TREE_SITTER="tree-sitter"
 SHELLCHECK="ShellCheck"
+STYLUA="StyLua"
 UV=""
 
 sudo zypper refresh
@@ -76,13 +79,15 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 #####################
 
 
-$PKG_MAN fish zoxide nmap hyperfine unzip tmux neovim ripgrep fd bat eza fzf fastfetch btop tealdeer starship mosh rsync just flac ffmpeg pngquant $SHELLCHECK $SYNCTHING $TREE_SITTER $NODEJS $UV $NPM 
+# Variables below intentionally expand into multiple package names/arguments.
+# shellcheck disable=SC2086
+$PKG_MAN fish zoxide nmap hyperfine unzip tmux neovim ripgrep fd bat eza fzf fastfetch btop tealdeer starship mosh rsync just flac ffmpeg pngquant $SHELLCHECK $STYLUA $SYNCTHING $TREE_SITTER $NODEJS $UV $NPM
 
 # tmux plugin manager (skip if already cloned)
 [ -d ~/.config/tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
 
 # fisher
-curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher
+fish -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher'
 
 
 ####################
