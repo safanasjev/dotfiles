@@ -70,7 +70,6 @@ return {
       },
       -- Bash
       bashls = {},
-      shellcheck = {},
       -- Just
       just = {},
       -- Markdown
