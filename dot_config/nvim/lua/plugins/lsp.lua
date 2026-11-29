@@ -6,9 +6,9 @@ return {
       opts = {
         ui = {
           backdrop = 100,
-          border = "single",
+          border = 'single',
         },
-      }
+      },
     },
     'mason-org/mason-lspconfig.nvim',
     'WhoIsSethDaniel/mason-tool-installer.nvim',
@@ -23,13 +23,15 @@ return {
         local client = vim.lsp.get_client_by_id(event.data.client_id)
         -- Toggle inlay hints
         if client then
-          vim.keymap.set('n', '<leader>th',
+          vim.keymap.set(
+            'n',
+            '<leader>th',
             function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf }) end,
-            { buffer = event.buf, desc = 'Toggle Inlay Hints' })
+            { buffer = event.buf, desc = 'Toggle Inlay Hints' }
+          )
         end
       end,
     })
-
 
     local servers = {
       -- LSP servers --
@@ -64,7 +66,12 @@ return {
         root_markers = { '.git', 'go.mod' },
         init_options = {
           command = {
-            'golangci-lint', 'run', '--output.json.path', 'stdout', '--show-stats=false', '--issues-exit-code=1'
+            'golangci-lint',
+            'run',
+            '--output.json.path',
+            'stdout',
+            '--show-stats=false',
+            '--issues-exit-code=1',
           },
         },
       },
@@ -76,14 +83,6 @@ return {
       marksman = {},
       -- C/C++
       clangd = {},
-      -- Java
-      jdtls = {
-        settings = {
-          java = {
-            inlayHints = { parameterNames = { enabled = "all" } },
-          }
-        }
-      },
       -- Lua
       lua_ls = {
         -- Special Lua Config, as recommended by neovim help docs
@@ -100,8 +99,7 @@ return {
             },
             workspace = {
               checkThirdParty = false,
-              library = vim.tbl_filter(function(d) return not d:match(vim.fn.stdpath 'config' .. '/?a?f?t?e?r?') end,
-                vim.api.nvim_get_runtime_file('', true)),
+              library = vim.tbl_filter(function(d) return not d:match(vim.fn.stdpath 'config' .. '/?a?f?t?e?r?') end, vim.api.nvim_get_runtime_file('', true)),
             },
           })
         end,
