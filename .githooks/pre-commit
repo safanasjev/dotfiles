@@ -8,7 +8,7 @@ note "whitespace"
 git diff --cached --check || fail=1
 
 note "chezmoi state (informational)"
-chezmoi verify || echo "target state differs from source; run chezmoi apply when ready"
+chezmoi verify || echo "target state differs from source; run chezmoi update --exclude scripts (or chezmoi apply) when ready"
 
 note "rendered script syntax"
 chezmoi execute-template < run_onchange_install_packages.sh.tmpl | bash -n || fail=1
