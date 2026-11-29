@@ -21,7 +21,7 @@ done
 
 note "lua syntax"
 for f in dot_config/nvim/init.lua dot_config/nvim/lua/plugins/*.lua; do
-  lua -e "assert(loadstring(io.read('*a')))" < "$f" || fail=1
+  lua -e "assert((loadstring or load)(io.read('*a')))" < "$f" || fail=1
 done
 
 if command -v shellcheck >/dev/null 2>&1; then
