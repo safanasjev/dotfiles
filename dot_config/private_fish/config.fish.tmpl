@@ -23,7 +23,8 @@ if status is-interactive
     set fzf_history_opts --bind 'shift-delete:execute-silent(history delete --exact --case-sensitive -- (string replace --regex "^.*? │ " "" -- {} | string collect))+reload(history --null --show-time="%m-%d %H:%M:%S │ ")'
 
     # Pager
-    set -gx PAGER 'bat --paging=always'
+    set -gx PAGER 'bat'
+    set -gx BAT_PAGER 'less -FRX'
     set -x MANROFFOPT "-c"
     set -x MANPAGER "sh -c 'col -bx | bat -l man -p'"
 

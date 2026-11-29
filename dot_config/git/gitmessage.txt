@@ -12,5 +12,5 @@ The body should answer:
 - What are the trade-offs or implications?
 - What might be surprising about this approach?
 
-Resolves: #123
-Refs: #456
+Resolves: #XYZ
+Refs: #XYZ
