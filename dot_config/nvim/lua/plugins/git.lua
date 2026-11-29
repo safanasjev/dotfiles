@@ -44,10 +44,8 @@ return {
 
         -- Actions
         -- visual mode
-        map('v', '<leader>ghs', function() gitsigns.stage_hunk { vim.fn.line '.', vim.fn.line 'v' } end,
-          { desc = 'Git Stage Hunk' })
-        map('v', '<leader>ghr', function() gitsigns.reset_hunk { vim.fn.line '.', vim.fn.line 'v' } end,
-          { desc = 'Git Reset Hunk' })
+        map('v', '<leader>ghs', function() gitsigns.stage_hunk { vim.fn.line '.', vim.fn.line 'v' } end, { desc = 'Git Stage Hunk' })
+        map('v', '<leader>ghr', function() gitsigns.reset_hunk { vim.fn.line '.', vim.fn.line 'v' } end, { desc = 'Git Reset Hunk' })
         -- normal mode
         map('n', '<leader>ghs', gitsigns.stage_hunk, { desc = 'Git Stage Hunk' })
         map('n', '<leader>ghr', gitsigns.reset_hunk, { desc = 'Git Reset Hunk' })
@@ -58,8 +56,7 @@ return {
         map('n', '<leader>gl', function() gitsigns.blame_line { full = true } end, { desc = 'Git Blame Line' })
         map('n', '<leader>gd', gitsigns.diffthis, { desc = 'Git Diff Against Index' })
         map('n', '<leader>gD', function() gitsigns.diffthis '@' end, { desc = 'Git Diff Against Last Commit' })
-        map('n', '<leader>ghQ', function() gitsigns.setqflist 'all' end,
-          { desc = 'Git Hunk Quickfix List (all files in repo)' })
+        map('n', '<leader>ghQ', function() gitsigns.setqflist 'all' end, { desc = 'Git Hunk Quickfix List (all files in repo)' })
         map('n', '<leader>ghq', gitsigns.setqflist, { desc = 'Git Hunk Quickfix List (all changes in this file)' })
         -- Toggles
         map('n', '<leader>tw', gitsigns.toggle_word_diff, { desc = 'Toggle Git intra-line Word Diff' })

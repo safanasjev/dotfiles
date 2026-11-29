@@ -18,11 +18,9 @@ return {
         keymap = { preset = 'inherit' },
       },
 
-
       appearance = {
         nerd_font_variant = 'normal',
       },
-
 
       sources = {
         default = { 'lsp', 'path' },

@@ -25,7 +25,6 @@ return {
         javascript = { 'prettier' },
         yaml = { 'prettier' },
       },
-
     },
   },
 

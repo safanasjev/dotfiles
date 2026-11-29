@@ -21,7 +21,7 @@ done
 
 note "lua syntax"
 for f in dot_config/nvim/init.lua dot_config/nvim/lua/plugins/*.lua; do
-  luac -p "$f" || fail=1
+  lua -e "assert(loadstring(io.read('*a')))" < "$f" || fail=1
 done
 
 if command -v shellcheck >/dev/null 2>&1; then
@@ -32,7 +32,7 @@ else
 fi
 if command -v stylua >/dev/null 2>&1; then
   note "stylua"
-  stylua --check dot_config/nvim || fail=1
+  stylua --check --config-path dot_config/nvim/dot_stylua.toml dot_config/nvim || fail=1
 else
   echo "skip stylua (not installed)"
 fi
