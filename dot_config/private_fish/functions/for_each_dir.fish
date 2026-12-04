@@ -1,4 +1,4 @@
-function for_each_dir --description 'Run a command in every immediate subdirectory'
+function for_each_dir --description 'Run a command in every subdirectory, recursively'
     set -l quiet 0
     set -l parsing 1
     while test $parsing -eq 1 -a (count $argv) -gt 0
@@ -21,24 +21,54 @@ function for_each_dir --description 'Run a command in every immediate subdirecto
 
     set -l start $PWD
     set -l failed 0
-    for d in */
-        cd ./$d
+    set -l stack
+
+    # Seed the stack with the immediate subdirectories. Symlinks are skipped
+    # so they can't cause loops or visit the same tree twice.
+    for d in ./*/
+        set -l clean (string replace -r '/$' '' $d)
+        test -L $clean
+        and continue
+        set -a stack $d
+    end
+
+    while set -q stack[1]
+        set -l d $stack[1]
+        set -e stack[1]
+        set -l rel (string replace -r '^\./' '' $d)
+
+        if test $quiet -eq 0
+            echo "==> $rel" >&2
+        end
+
+        cd $start
         or begin
-            echo "for_each_dir: cannot enter $d" >&2
+            echo "for_each_dir: cannot return to $start" >&2
+            return 1
+        end
+
+        cd $d
+        or begin
+            echo "for_each_dir: cannot enter $rel" >&2
             set failed 1
             continue
         end
 
-        if test $quiet -eq 0
-            echo "==> $d" >&2
+        # Add nested directories before running the command, while we are
+        # still in this directory.
+        for child in ./*/
+            set -l clean (string replace -r '/$' '' $child)
+            test -L $clean
+            and continue
+            set -p stack "$d"(string replace -r '^\./' '' $child)
         end
 
         $argv
         or set failed 1
-
-        cd $start
-        or set failed 1
     end
+
+    cd $start
+    or set failed 1
 
     return $failed
 end
