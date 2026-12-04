@@ -52,4 +52,39 @@ return {
     ---@type ibl.config
     opts = {},
   },
+
+  -- Show keymaps
+  {
+    'folke/which-key.nvim',
+    event = 'VeryLazy',
+    opts = {
+      delay = 0,
+      icons = {
+        rules = {
+          { pattern = 'git', icon = '󰊢', color = 'red' },
+        },
+      },
+      spec = {
+        { '<leader>f', group = 'Find', mode = { 'n', 'v' } },
+        { '<leader>g', group = 'Git', mode = { 'n', 'v' } },
+        { '<leader>ff', group = 'Files', mode = { 'n', 'v' }, icon = { icon = '', color = 'green' } },
+        { '<leader>fa', group = 'All Files', mode = { 'n', 'v' }, icon = { icon = '', color = 'green' } },
+        { '<leader>f.', group = 'Recent Files', mode = { 'n', 'v' }, icon = { icon = '', color = 'green' } },
+        { '<leader>gh', group = 'Git Hunk', mode = { 'n', 'v' }, icon = { icon = '󰊢', color = 'orange' } },
+        { '<leader>d', group = 'Debug and Diagnostics', mode = { 'n' }, icon = '󰒓' },
+        {
+          '<leader>l',
+          group = 'LSP',
+          mode = { 'n' },
+          icon = function() return { cat = 'filetype', name = vim.bo.filetype } end,
+        },
+        { '<leader>;', group = 'Repeat Last Command', icon = '󰑓' },
+        { '<leader>t', group = 'Toggle' },
+        { '][', desc = 'Next Section Start' },
+        { ']]', desc = 'Next Section End' },
+        { '[[', desc = 'Previous Section Start' },
+        { '[]', desc = 'Previous Section End' },
+      },
+    },
+  },
 }

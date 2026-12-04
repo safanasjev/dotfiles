@@ -133,7 +133,7 @@ vim.opt.jumpoptions = 'view'
 
 -- [[ Keymaps ]] --
 
-vim.keymap.set('n', '""', '"0p', { desc = 'Paste last yank' })
+vim.keymap.set({ 'n', 'v' }, '""', '"0p', { desc = 'Paste last yank' })
 
 vim.keymap.set('n', 'q', '<CMD>fc<CR>', { desc = 'Close floating window' })
 
@@ -145,7 +145,7 @@ vim.keymap.set('n', '<leader>;', '@:', { desc = 'Repeat Last Command' })
 
 vim.keymap.set('n', 'G', 'Gzz', { noremap = true, desc = 'Center when jump to line number' })
 
-vim.keymap.set('n', '<leader>w', '<CMD>update<CR>', { desc = 'Write Buffer' })
+vim.keymap.set('n', '<leader>w', '<CMD>update<CR>', { desc = 'Update Buffer' })
 
 vim.keymap.set('n', '<leader>q', '<CMD>qa<CR>', { desc = 'Quit' })
 
