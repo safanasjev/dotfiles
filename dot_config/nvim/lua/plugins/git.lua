@@ -56,6 +56,7 @@ return {
         map('n', '<leader>gl', function() gitsigns.blame_line { full = true } end, { desc = 'Git Blame Line' })
         map('n', '<leader>gd', gitsigns.diffthis, { desc = 'Git Diff Against Index' })
         map('n', '<leader>gD', function() gitsigns.diffthis '@' end, { desc = 'Git Diff Against Last Commit' })
+        map('n', '<leader>gp', function() gitsigns.diffthis '@~' end, { desc = 'Git Diff Against Previous Commit' })
         map('n', '<leader>ghQ', function() gitsigns.setqflist 'all' end, { desc = 'Git Hunk Quickfix List (all files in repo)' })
         map('n', '<leader>ghq', gitsigns.setqflist, { desc = 'Git Hunk Quickfix List (all changes in this file)' })
         -- Toggles
