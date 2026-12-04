@@ -21,29 +21,24 @@ return {
       }
       fzf.register_ui_select()
 
-      vim.keymap.set('n', '<leader>fh', fzf.help_tags, { desc = 'Find Help' })
-      vim.keymap.set('n', '<leader>fk', fzf.keymaps, { desc = 'Find Keymaps' })
-      vim.keymap.set('n', '<leader>ff', fzf.files, { desc = 'Find Files' })
-      vim.keymap.set(
-        'n',
-        '<leader>ft',
-        function() fzf.grep { search = 'TODO|HACK|PERF|NOTE|FIX|XXX|OPTIM', no_esc = true } end,
-        { desc = 'Find Todo-Comments' }
-      )
-      vim.keymap.set('n', '<leader>fp', fzf.builtin, { desc = 'Find fzf-lua Pickers' })
-      vim.keymap.set({ 'n', 'v' }, '<leader>fw', fzf.grep_cword, { desc = 'Find Word Under Cursor' })
-      vim.keymap.set('n', '<leader>fg', fzf.live_grep, { desc = 'Find with Grep' })
+      vim.keymap.set('n', '<leader>fh', fzf.help_tags, { desc = 'Help' })
+      vim.keymap.set('n', '<leader>fk', fzf.keymaps, { desc = 'Keymaps' })
+      vim.keymap.set('n', '<leader>ff', fzf.files, { desc = 'Files' })
+      vim.keymap.set('n', '<leader>ft', function() fzf.grep { search = 'TODO|HACK|PERF|NOTE|FIX|XXX|OPTIM', no_esc = true } end, { desc = 'Todo-Comments' })
+      vim.keymap.set('n', '<leader>fp', fzf.builtin, { desc = 'fzf-lua Pickers' })
+      vim.keymap.set({ 'n', 'v' }, '<leader>fw', fzf.grep_cword, { desc = 'Word Under Cursor' })
+      vim.keymap.set('n', '<leader>fg', fzf.live_grep, { desc = 'Grep' })
       vim.keymap.set('n', '<leader>fz', fzf.blines, { desc = 'Fuzzy Find in Current Buffer' })
       vim.keymap.set('n', '<leader>dd', fzf.diagnostics_document, { desc = 'Doument Diagnostics' })
       vim.keymap.set('n', '<leader>dw', fzf.diagnostics_workspace, { desc = 'Workspace Diagnostics' })
       vim.keymap.set('n', '<leader>dq', fzf.quickfix, { desc = 'Diagnostics Quickfix List' })
-      vim.keymap.set('n', '<leader>fr', fzf.resume, { desc = 'Resume Last Search' })
-      vim.keymap.set('n', '<leader>f.', fzf.oldfiles, { desc = 'Find Recent Files' })
-      vim.keymap.set('n', '<leader>fc', fzf.commands, { desc = 'Find Commands' })
-      vim.keymap.set('n', '<leader>fb', fzf.buffers, { desc = 'Find Buffers' })
-      vim.keymap.set('n', '<leader>fm', fzf.marks, { desc = 'Find Marks' })
-      vim.keymap.set('n', '<leader>fa', function() fzf.files { hidden = true, no_ignore = true } end, { desc = 'Find All Files' })
-      vim.keymap.set('n', '<leader>fn', function() fzf.files { cwd = vim.fn.stdpath 'config' } end, { desc = 'Find in Neovim Config' })
+      vim.keymap.set('n', '<leader>fl', fzf.resume, { desc = 'Resume Last Search' })
+      vim.keymap.set('n', '<leader>f.', fzf.oldfiles, { desc = 'Recent Files' })
+      vim.keymap.set('n', '<leader>fc', fzf.commands, { desc = 'Commands' })
+      vim.keymap.set('n', '\\', fzf.buffers, { desc = 'Buffers' })
+      vim.keymap.set('n', '<leader>fm', fzf.marks, { desc = 'Marks' })
+      vim.keymap.set('n', '<leader>fr', fzf.registers, { desc = 'Registers' })
+      vim.keymap.set('n', '<leader>fa', function() fzf.files { hidden = true, no_ignore = true } end, { desc = 'All Files' })
 
       -- LSP keymaps inside LspAttach so they only work when LSP is running
       local function augroup(name) return vim.api.nvim_create_augroup('fzflua_' .. name, { clear = true }) end
@@ -52,21 +47,13 @@ return {
         group = augroup 'lsp_attach',
         callback = function(event)
           local buf = event.buf
-
           vim.keymap.set('n', '<leader>lr', fzf.lsp_references, { buffer = buf, desc = 'Goto References' })
-
           vim.keymap.set('n', '<leader>li', fzf.lsp_implementations, { buffer = buf, desc = 'Goto Implementation' })
-
           vim.keymap.set('n', '<leader>ld', fzf.lsp_definitions, { buffer = buf, desc = 'Goto Definition' })
-
-          vim.keymap.set('n', '<leader>lo', fzf.lsp_document_symbols, { buffer = buf, desc = 'Open Document Symbols' })
-
-          vim.keymap.set('n', '<leader>lw', fzf.lsp_live_workspace_symbols, { buffer = buf, desc = 'Open Workspace Symbols' })
-
+          vim.keymap.set('n', '<leader>lo', fzf.lsp_document_symbols, { buffer = buf, desc = 'Document Symbols' })
+          vim.keymap.set('n', '<leader>lw', fzf.lsp_live_workspace_symbols, { buffer = buf, desc = 'Workspace Symbols' })
           vim.keymap.set('n', '<leader>lt', fzf.lsp_typedefs, { buffer = buf, desc = 'Goto Type Definition' })
-
           vim.keymap.set({ 'n', 'x' }, '<leader>la', fzf.lsp_code_actions, { buffer = buf, desc = 'Code Actions' })
-
           vim.keymap.set('n', '<leader>lD', fzf.lsp_declarations, { buffer = buf, desc = 'Goto Declaration' })
         end,
       })

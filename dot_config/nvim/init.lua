@@ -58,9 +58,9 @@ vim.opt.autowrite = true
 -- Always show the signcolumn,
 vim.opt.signcolumn = 'yes'
 
--- Only set clipboard if not in ssh, to make sure the OSC 52
--- integration works automatically.
-vim.opt.clipboard = vim.env.SSH_CONNECTION and '' or 'unnamedplus' -- Sync with system clipboard
+-- -- Only set clipboard if not in ssh, to make sure the OSC 52
+-- -- integration works automatically.
+-- vim.opt.clipboard = vim.env.SSH_CONNECTION and '' or 'unnamedplus' -- Sync with system clipboard
 
 -- Enable breakindent
 vim.opt.breakindent = true
@@ -133,36 +133,35 @@ vim.opt.jumpoptions = 'view'
 
 -- [[ Keymaps ]] --
 
+vim.keymap.set('n', '""', '"0p', { desc = 'Paste last yank' })
+
 vim.keymap.set('n', 'q', '<CMD>fc<CR>', { desc = 'Close floating window' })
 
--- Undotree
 vim.keymap.set('n', '<leader>tu', require('undotree').open, { desc = 'Toggle Undotree' })
 
--- Switch to last buffer with <Tab>
 vim.keymap.set('n', '<Tab>', '<C-^>', { desc = 'Cycle Buffers' })
 
--- Repeat last command
 vim.keymap.set('n', '<leader>;', '@:', { desc = 'Repeat Last Command' })
 
--- Center when jump to line number
-vim.keymap.set('n', 'G', 'Gzz', { noremap = true })
+vim.keymap.set('n', 'G', 'Gzz', { noremap = true, desc = 'Center when jump to line number' })
 
--- Save file
 vim.keymap.set('n', '<leader>w', '<CMD>update<CR>', { desc = 'Write Buffer' })
 
--- Exit Neovim
 vim.keymap.set('n', '<leader>q', '<CMD>qa<CR>', { desc = 'Quit' })
 
--- Center cursor on scroll
 vim.keymap.set('n', '<C-d>', '<C-d>zz', { desc = 'Center cursor on down scroll' })
+
 vim.keymap.set('n', '<C-u>', '<C-u>zz', { desc = 'Center cursor on up scroll' })
 
--- Center search results
-vim.keymap.set('n', 'n', 'nzz', { silent = true })
-vim.keymap.set('n', 'N', 'Nzz', { silent = true })
-vim.keymap.set('n', '*', '*zz', { silent = true })
-vim.keymap.set('n', '#', '#zz', { silent = true })
-vim.keymap.set('n', 'g*', 'g*zz', { silent = true })
+vim.keymap.set('n', 'n', 'nzz', { silent = true, desc = 'Center search results' })
+
+vim.keymap.set('n', 'N', 'Nzz', { silent = true, desc = 'Center search results' })
+
+vim.keymap.set('n', '*', '*zz', { silent = true, desc = 'Center search results' })
+
+vim.keymap.set('n', '#', '#zz', { silent = true, desc = 'Center search results' })
+
+vim.keymap.set('n', 'g*', 'g*zz', { silent = true, desc = 'Center search results' })
 
 -- Clear highlights on search when pressing <Esc> in normal mode
 vim.keymap.set('n', '<Esc>', '<CMD>nohlsearch<CR>')
