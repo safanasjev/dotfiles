@@ -1,6 +1,6 @@
 return {
 	browser = "firefox",
 	terminal = "alacritty",
-	fileManager = "dolphin",
+	file_manager = "dolphin",
 	menu = "hyprlauncher",
 }
