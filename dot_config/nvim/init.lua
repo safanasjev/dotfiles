@@ -60,7 +60,7 @@ vim.opt.signcolumn = 'yes'
 
 -- -- Only set clipboard if not in ssh, to make sure the OSC 52
 -- -- integration works automatically.
--- vim.opt.clipboard = vim.env.SSH_CONNECTION and '' or 'unnamedplus' -- Sync with system clipboard
+vim.opt.clipboard = vim.env.SSH_CONNECTION and '' or 'unnamedplus' -- Sync with system clipboard
 
 -- Enable breakindent
 vim.opt.breakindent = true
