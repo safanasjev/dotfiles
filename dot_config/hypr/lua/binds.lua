@@ -29,17 +29,23 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(default_programs.file_manager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(default_programs.menu))
 
--- Move focus with vim keys
+-- Move focus with SUPER vim keys
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }))
+--
+-- Swap windows with SUPER + SHIFT + vim keys
+hl.bind(mainMod .. " + SHIFT + H", hl.dsp.window.move({ direction = "left" }))
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
+hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
+hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
 
--- Resize with arrow keys
+-- Resize with super and keys
 hl.bind(mainMod .. " + RIGHT", hl.dsp.window.resize({ x = 25, y = 0, relative = true }), { repeating = true })
 hl.bind(mainMod .. " + LEFT", hl.dsp.window.resize({ x = -25, y = 0, relative = true }), { repeating = true })
-hl.bind(mainMod .. " + DOWN", hl.dsp.window.resize({ x = 0, y = 25, relative = true }), { repeating = true })
-hl.bind(mainMod .. " + UP", hl.dsp.window.resize({ x = 0, y = -25, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + UP", hl.dsp.window.resize({ x = 0, y = 25, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + DOWN", hl.dsp.window.resize({ x = 0, y = -25, relative = true }), { repeating = true })
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
