@@ -5,6 +5,7 @@ hl.config({
 		border_size = 0,
 		gaps_in = 0,
 		gaps_out = 0,
+		resize_on_border = false,
 
 		snap = {
 			enabled = true,
@@ -20,5 +21,9 @@ hl.config({
 		blur = {
 			enabled = false,
 		},
+	},
+	input = {
+		accel_profile = "flat",
+		sensitivity = 0,
 	},
 })
