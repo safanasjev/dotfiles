@@ -1,9 +1,10 @@
 {{ if eq .chezmoi.os "darwin" -}}
 # The following lines were added by Docker Desktop to add commands to your PATH.
-export PATH="$PATH:{{ .chezmoi.homeDir }}/.docker/bin"
-# End of Docker Desktop section.
+fish_add_path /Users/saveli/.docker/bin
+
 # Added by LM Studio CLI (lms)
-set -gx PATH $PATH /Users/saveli/.lmstudio/bin
+fish_add_path /Users/saveli/.lmstudio/bin
+
 # End of LM Studio CLI section
 {{ end -}}
 
