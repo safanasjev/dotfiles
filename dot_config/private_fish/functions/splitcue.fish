@@ -141,10 +141,13 @@ function __splitcue_pcm_sum
     # args: START_SAMPLE FILE...   prints "CRC BYTES" of the decoded audio of the files, concatenated
     set -l s0 $argv[1]
     set -l fl $argv[2..-1]
-    set -l af
-    test "$s0" -gt 0 2>/dev/null; and set af -af "atrim=start_sample=$s0"
+    # Trim to START_SAMPLE, but only for the first file; later files are
+    # concatenated in full.
+    set -l af_args
+    test "$s0" -gt 0 2>/dev/null; and set af_args -af "atrim=start_sample=$s0"
     for f in $fl
-        ffmpeg -nostdin -v error -i "$f" -map 0:a:0 $af -c:a pcm_s32le -f s32le -
+        ffmpeg -nostdin -v error -i "$f" -map 0:a:0 $af_args -c:a pcm_s32le -f s32le -
+        set af_args
     end | cksum
 end
 

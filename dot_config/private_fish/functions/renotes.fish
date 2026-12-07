@@ -1,7 +1,13 @@
-function renotes
-    set n (ls | string match 'notes-*.png' | count)
+function renotes --description 'Renumber screenshots to notes-N.png and compress them'
+    set -l pngs *.png
+    if test (count $pngs) -eq 0
+        echo "Nothing to rename."
+        return 0
+    end
+
+    set n (count notes-*.png)
     set new
-    for f in (ls -tr | string match '*.png' | string match -v 'notes-*.png')
+    for f in (ls -tr -- $pngs | string match -v 'notes-*.png')
         set n (math $n + 1)
         if mv -n $f notes-$n.png
             echo "Renamed: $f -> notes-$n.png"
@@ -17,7 +23,7 @@ function renotes
     end
 
     echo "Compressing "(count $new)" file(s)..."
-    if pngquant --quality=1-10 --ext .png --force $new
+    if pngquant --quality=65-80 --ext .png --force $new
         echo "Done."
     else
         echo "Error: pngquant failed or skipped some files." >&2
