@@ -23,7 +23,7 @@ function renotes --description 'Renumber screenshots to notes-N.png and compress
     end
 
     echo "Compressing "(count $new)" file(s)..."
-    if pngquant --quality=65-80 --ext .png --force $new
+    if pngquant --quality=1-10 --ext .png --force $new
         echo "Done."
     else
         echo "Error: pngquant failed or skipped some files." >&2
